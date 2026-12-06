@@ -387,7 +387,7 @@
       </div>
       <div class="inline-flex items-center gap-2 bg-yellow-400 text-yellow-900 text-xs font-semibold px-3 py-1 rounded-full badge-pulse">
         <span class="w-1.5 h-1.5 rounded-full bg-yellow-700 opacity-70 inline-block"></span>
-        2026年9月活动进行中
+        2026年12月活动进行中
       </div>
     </div>
   </div>
@@ -432,11 +432,11 @@
               </div>
               <div class="notify-item flex items-start gap-2 flex-shrink-0">
                 <span class="text-emerald-400 flex-shrink-0 text-xs leading-5">🎉</span>
-                <span class="text-gray-300 text-xs leading-5">腾达证券 9 月融资打新，只需要 9 HKD</span>
+                <span class="text-gray-300 text-xs leading-5">腾达证券 12月圣诞开户送Anthropic股票</span>
               </div>
               <div class="notify-item flex items-start gap-2 flex-shrink-0">
                 <span class="text-amber-400 flex-shrink-0 text-xs leading-5">🎁</span>
-                <span class="text-gray-300 text-xs leading-5">BIT 前 30 名新用户注册可获得 5 USD</span>
+                <span class="text-gray-300 text-xs leading-5">BIT 开户送NVDA股票</span>
               </div>
             </div>
           </div>
@@ -697,6 +697,10 @@
     <div>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">✅ 优点</h3>
       <div id="d-pros" class="bg-green-900/20 border border-green-800/50 rounded-2xl p-5 space-y-2 text-sm text-gray-300 leading-relaxed"></div>
+    </div>
+    <div id="d-rewards-wrap" style="display:none;">
+      <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">🎁 开户礼遇</h3>
+      <div id="d-rewards" class="bg-amber-900/20 border border-amber-800/50 rounded-2xl p-5 space-y-4 text-sm text-gray-300 leading-relaxed"></div>
     </div>
     <div>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-3">⚠️ 缺点</h3>
@@ -1349,6 +1353,52 @@ const banks = [
     location: '北京、上海、广州等一线城市（武汉地区仅能办汇丰）',
     time: '约 5 个工作日',
   },
+  {
+    id: 'dbs',
+    category: 'witness',
+    name: '星展银行',
+    tag: 'DBS · 隐私性最强 · 门槛较高',
+    icon: 'images/icon-dbs.webp',
+    iconBg: 'bg-red-50',
+    iconColor: 'text-red-600',
+    btnColor: 'bg-red-600 hover:bg-red-700',
+    pros: [
+      '客户资金的隐私性和私密性做得最好，不像渣打、汇丰那么容易被穿透',
+      '可远程见证开立香港 / 新加坡海外账户，满足境内账户余额即可立马远程开户',
+      '开户礼遇丰厚：携程卡、QD 额度、高端医疗、酒店、游艇、直升机救援等',
+    ],
+    cons: [
+      'DBS 就是门槛比较高，需存入 100 万元并锁够 6 个月',
+    ],
+    conditions: '内地：身份证 + 实名手机号，存 100 万锁够 6 个月 · 香港&新加坡：远程见证，护照 / 港澳通行证（满足境内账户余额可立马远程开立海外账户）· 约 500 元见证费',
+    location: '北京、上海、杭州、深圳、广州',
+    time: '满足余额后可远程见证开户',
+    rewards: [
+      {
+        title: 'DBS 开户礼遇',
+        items: [
+          '满足账户余额（100 万）：1500 元携程卡（可变现）',
+          '1000 万 QD 额度',
+          '生日礼：300 元携程卡（可变现）',
+          '免费申领和睦家医院会员（价值 1500 元 / 年）',
+          '新东方前途出国：选校指导、申请规划、签证服务',
+          'KOL：任意米其林餐厅（最多 4 人，2500 元，星展报销）',
+        ],
+      },
+      {
+        title: '私人银行开户礼遇（含以上全部礼遇）',
+        items: [
+          '满足账户余额（700 万人民币）：3000 元携程卡（可变现）',
+          '国内外 1300 家豪华酒店 6 折起订，预定成功率 99%',
+          '每年 2 次免费预约全国三甲医院副主任医师级别或以上',
+          '上海、厦门、三亚、深圳、广州游艇定制服务 6-7 折，预定送香槟礼遇',
+          '全球各大游乐园绿色通道，免排队',
+          '国内一线城市直升机紧急救援，保证 15 分钟内直达三甲医院（免费）',
+          '每年一次免费免疫细胞健康 / 癌细胞检测',
+        ],
+      },
+    ],
+  },
 
   // ---------- 线上办理 ----------
   {
@@ -1718,6 +1768,21 @@ function showDetail(id, isBank) {
     document.getElementById('d-conditions').textContent = item.conditions || '—';
     document.getElementById('d-location').textContent = item.location || '—';
     document.getElementById('d-time').textContent = item.time || '—';
+
+    // 开户礼遇（有数据时显示）
+    const rewardsWrap = document.getElementById('d-rewards-wrap');
+    if (item.rewards && item.rewards.length > 0) {
+      rewardsWrap.style.display = 'block';
+      document.getElementById('d-rewards').innerHTML = item.rewards.map(group => `
+        <div>
+          <div class="font-semibold text-amber-300 mb-1.5">${group.title}</div>
+          <div class="space-y-1.5">
+            ${group.items.map(it => `<div class="flex gap-2"><span class="text-amber-400 flex-shrink-0">•</span><span>${it}</span></div>`).join('')}
+          </div>
+        </div>`).join('');
+    } else {
+      rewardsWrap.style.display = 'none';
+    }
   } else {
     bankInfoEl.style.display = 'none';
   }
